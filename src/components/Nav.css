@@ -1,0 +1,36 @@
+nav {
+    position: fixed;
+    top: 0;
+    height: 80px;
+    width: 100vw;
+    background-color: #181818;
+    display: flex;
+    justify-content: space-between;
+}
+
+.nav__logo {
+    height: 100%;
+}
+
+.nav__list {
+    display: flex;
+    width: 30%;
+    justify-content: space-around;
+    align-items: center;
+    padding-right: 100px;
+}
+
+.fa-bars {
+    display: none;
+}
+
+.nav__list--item {
+    font-size: 24px;
+    list-style-type: none;
+    padding: 6px, 0;
+    cursor: pointer;
+}
+
+.nav__list--item:hover {
+    text-decoration: underline;
+}
