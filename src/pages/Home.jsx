@@ -16,8 +16,8 @@ const Home = ({ movies, setMovies }) => {
 
   return (
     <div className="home__container">
-      <img className="home__img" src={movies_img} alt="" />
       <div className="home__content">
+        <img className="home__img" src={movies_img} alt="" />
         <h1 className="home__title">Movie<span className="red__text">Searcher</span></h1>
       <form className="home__search" id="search__form" onSubmit={handleSearch}>
           <input type="text" 

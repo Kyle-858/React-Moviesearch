@@ -10,12 +10,28 @@ const Results = ({ movies, setMovies }) => {
     const [searchParams, setSearchParams] = useSearchParams()
     const query = searchParams.get('query')
     const navigate = useNavigate()
+    const [sortOption, setSortOption] = useState('')
     const [inputQuery, setInputQuery] = useState(query || '')
     const handleSubmit = (e) => {
       e.preventDefault()
       if (inputQuery.trim()) {
           navigate(`/results?query=${encodeURIComponent(inputQuery)}`)
     }}
+
+    useEffect(() => {
+        if (!movies || movies.length === 0) return;
+
+        let sorted = [...movies];
+
+        if (sortOption === 'NEWEST') {
+            sorted.sort((a, b) => new Date(b.release_date) - new Date(a.release_date))
+        } else if  (sortOption === 'OLDEST') {
+            sorted.sort((a, b) => new Date(a.release_date) - new Date(b.release_date))
+        } else if (sortOption === 'POPULAR') {
+            sorted.sort((a, b) => b.popularity - a.popularity)
+        }
+        setMovies(sorted)
+    }, [sortOption])
 
     useEffect(() => {
         if (query) {
@@ -83,11 +99,11 @@ const Results = ({ movies, setMovies }) => {
                         required/>
                     <button className="search__btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
                 </form>
-                <select defaultValue={""} id="filter" onChange={(e) => filterMovies(e)} className="movie__filter">
+                <select defaultValue={""} id="filter" onChange={(e) => setSortOption(e.target.value)} className="movie__filter">
                     <option value="" disabled>Sort</option>
                     <option value="NEWEST">Newest</option>
                     <option value="OLDEST">Oldest</option>
-                    <option value="OLDEST">popular</option>
+                    <option value="POPULAR">popular</option>
                 </select>
             </div>
         </section>

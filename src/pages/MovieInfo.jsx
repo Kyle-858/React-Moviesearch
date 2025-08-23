@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import './MovieInfo.css'
 import { useParams } from "react-router"
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 
 
@@ -9,6 +9,10 @@ const MovieInfo = () => {
 
     const [movie, setMovie] = useState(null)
     const { id } = useParams()
+    const navigate = useNavigate()
+
+    
+       
 
     useEffect(() => {
     async function fetchMovie() {
@@ -29,12 +33,15 @@ const MovieInfo = () => {
 }, [id]);
 
     if (!movie) {
-        return <div className="movieinfo__container">Loading</div>
+        return <div className="loading__screen">
+            <i class="fa-solid fa-spinner"></i>
+        </div>
         
     } else {return (
     <div className="movieinfo__container">
         {movie.backdrop_path == 'null' ? '' : 
         <img className="movieinfo__backdrop" src={`https://image.tmdb.org/t/p/w780${movie.backdrop_path}`} alt="" />}
+        <button className="back__arrow" onClick={() => navigate(-1)}><i class="fa-solid fa-arrow-left"></i></button>
         <div className="movieinfo__info">
             <h1 className="movieinfo__title">{movie.title}</h1>
             <div className="movieinfo__block">

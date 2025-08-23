@@ -1,21 +1,39 @@
 .movieinfo__container {
-    padding-top: 96px;
-    height: calc(100vh - 96px);
+    padding-top: 80px;
+    height: 100vh;
     overflow: hidden;
 }
 
 .movieinfo__backdrop {
     width: 100%;
+    padding-top: 80px;
     height: 100vh;
-    overflow: hidden;
+    object-fit: cover;
     position: absolute;
     top: 0;
     opacity: 20%;
 }
 
+.back__arrow {
+    position: fixed;
+    margin-top: 16px;
+    font-size: 48px;
+    height: 60px;
+    width: 60px;
+    border: 4px solid white;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 16px;
+    cursor: pointer;
+    z-index: 100;
+    background: none;
+}
+
 .movieinfo__info {
     position: absolute;
-    z-index: 100;
+    z-index: 3;
     width: 100%;
 }
 
@@ -51,4 +69,11 @@
     display: flex;
     flex-direction: column;
     justify-content: space-around;
+}
+
+.loading__screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
 }
