@@ -6,6 +6,7 @@ nav {
     background-color: #181818;
     display: flex;
     justify-content: space-between;
+    z-index: 200;
 }
 
 .nav__logo {
@@ -29,8 +30,9 @@ nav {
     list-style-type: none;
     padding: 6px, 0;
     cursor: pointer;
+    transition: all 300ms ease;
 }
 
 .nav__list--item:hover {
-    text-decoration: underline;
+    color: #d13438;
 }

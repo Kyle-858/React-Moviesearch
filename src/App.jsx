@@ -8,6 +8,8 @@ import Nav from './components/Nav.jsx'
 import Results from './pages/Results.jsx'
 import MovieInfo from './pages/MovieInfo.jsx'
 import axios from 'axios'
+import Footer from './components/Footer.jsx'
+import ScrollToTop from './components/ScrollToTop.jsx'
 
 function App() {
 
@@ -35,11 +37,13 @@ function App() {
   return (
     <Router>
       <Nav/>
+      <ScrollToTop/>
       <Routes>
         <Route path="/" element={<Home movies={movies}/>}/>
-        <Route path="results" element={<Results movies={movies}/>}/>
+        <Route path="results" element={<Results movies={movies} setMovies={setMovies}/>}/>
         <Route path="results/:id" element={<MovieInfo movies={movies}/>}/>
       </Routes>
+      <Footer /> 
     </Router>
   )
 }

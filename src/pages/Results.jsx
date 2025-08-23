@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import movies_img from '../assets/movies_img.jpg'
 import './Results.css'
 import axios from 'axios'
 
-const Results = ({ movies }) => {
+const Results = ({ movies, setMovies }) => {
 
     const [query, setQuery] = useState("")
 
@@ -12,8 +12,25 @@ const Results = ({ movies }) => {
         console.log('Filtering movies by', e.target.value)
     }
 
+    async function searchMovies(query) {
+        console.log(query)
+        try {
+            const res = await axios.get(`https://api.themoviedb.org/3/search/movie?query=${query}`, 
+                {params: {
+                    api_key: import.meta.env.VITE_TMBD_API_KEY,
+                    language: 'en-US',
+                    page: 1
+                }}
+            )
+            console.log('Results:', res.data.results)
+            setMovies(res.data.results)
+        } catch (error) {
+              console.error('Error searching movies', error)
+          }
+      }
+
   return (
-    <div>
+    <div className="results__container">
         <div className="banner">
             <img src={movies_img} alt="" className="banner__img"/>
             <div className="banner__background"></div>
@@ -28,7 +45,9 @@ const Results = ({ movies }) => {
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder="Search for a movie..." 
                         required/>
-                    <button className="search__btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    <button className="search__btn" type="submit" onClick={(e) => {
+                                                        e.preventDefault();
+                                                        searchMovies(query)}}><i class="fa-solid fa-magnifying-glass"></i></button>
                 </form>
                 <select defaultValue={""} id="filter" onChange={(e) => filterMovies(e)} className="movie__filter">
                     <option value="" disabled>Sort</option>
