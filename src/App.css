@@ -39,7 +39,9 @@ button {
     cursor: pointer;
 }
 
-
+.red__text {
+    color: #d13438;
+}
 
 
 

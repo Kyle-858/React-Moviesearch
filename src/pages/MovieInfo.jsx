@@ -1,18 +1,37 @@
-import React, { useEffect} from 'react'
+import React, { useEffect, useState } from 'react'
 import './MovieInfo.css'
 import { useParams } from "react-router"
 import { useLocation } from 'react-router-dom'
+import axios from 'axios'
 
 
-const MovieInfo = ({ movies }) => {
+const MovieInfo = () => {
 
-    //const [movie, setMovie] = useState(null)
+    const [movie, setMovie] = useState(null)
     const { id } = useParams()
-    const movie = movies.find((movie) => +movie.id === +id);
 
-    
+    useEffect(() => {
+    async function fetchMovie() {
+        try {
+        const res = await axios.get(`https://api.themoviedb.org/3/movie/${id}`, {
+            params: {
+            api_key: import.meta.env.VITE_TMBD_API_KEY,
+            language: 'en-US',
+            },
+        });
+        setMovie(res.data);
+        } catch (error) {
+        console.error('Error fetching movie info:', error);
+        }
+    }
 
-  return (
+  fetchMovie();
+}, [id]);
+
+    if (!movie) {
+        return <div className="movieinfo__container">Loading</div>
+        
+    } else {return (
     <div className="movieinfo__container">
         {movie.backdrop_path == 'null' ? '' : 
         <img className="movieinfo__backdrop" src={`https://image.tmdb.org/t/p/w780${movie.backdrop_path}`} alt="" />}
@@ -31,6 +50,6 @@ const MovieInfo = ({ movies }) => {
         </div>
     </div>
   )
-}
+}}
 
 export default MovieInfo

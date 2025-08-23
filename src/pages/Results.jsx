@@ -1,19 +1,48 @@
-import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
+import React, { useEffect, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import movies_img from '../assets/movies_img.jpg'
 import './Results.css'
 import axios from 'axios'
 
 const Results = ({ movies, setMovies }) => {
 
-    const [query, setQuery] = useState("")
+    
+    const [searchParams, setSearchParams] = useSearchParams()
+    const query = searchParams.get('query')
+    const handleInputChange = (e) => {setSearchParams({ query: e.target.value })}
+
+    useEffect(() => {
+        if (query) {
+            console.log('fetching search results')
+            fetchSearchResults(query)
+        } else {
+            console.log("fetching popular movies")
+            fetchMovies()
+        }
+    }, [query])
 
     function filterMovies(e) {
         console.log('Filtering movies by', e.target.value)
     }
 
-    async function searchMovies(query) {
-        console.log(query)
+    const fetchSearchResults = async (query) => {
+    try {
+      const res = await axios.get(`https://api.themoviedb.org/3/search/movie?query=${query}`, {
+        params: {
+          api_key: import.meta.env.VITE_TMBD_API_KEY,
+          query,
+          language: 'en-US',
+        },
+      });
+      const sorted = res.data.results.sort((a, b) => b.popularity - a.popularity);
+      setMovies(sorted);
+    } catch (error) {
+      console.error('Error fetching search results:', error);
+    }
+  };
+
+
+    async function fetchMovies(query) {
         try {
             const res = await axios.get(`https://api.themoviedb.org/3/search/movie?query=${query}`, 
                 {params: {
@@ -42,17 +71,18 @@ const Results = ({ movies, setMovies }) => {
                     <input type="text" 
                         id="movie__input" 
                         value={query}
-                        onChange={(e) => setQuery(e.target.value)}
+                        onChange={handleInputChange}
                         placeholder="Search for a movie..." 
                         required/>
                     <button className="search__btn" type="submit" onClick={(e) => {
                                                         e.preventDefault();
-                                                        searchMovies(query)}}><i class="fa-solid fa-magnifying-glass"></i></button>
+                                                        fetchMovies(query)}}><i class="fa-solid fa-magnifying-glass"></i></button>
                 </form>
                 <select defaultValue={""} id="filter" onChange={(e) => filterMovies(e)} className="movie__filter">
                     <option value="" disabled>Sort</option>
                     <option value="NEWEST">Newest</option>
                     <option value="OLDEST">Oldest</option>
+                    <option value="OLDEST">popular</option>
                 </select>
             </div>
         </section>
@@ -70,7 +100,7 @@ const Results = ({ movies, setMovies }) => {
                                     alt={movie.title || "Movie poster"}
                                     />
                                 </div>
-                                <p>{movie.title}</p>
+                                <p>{movie.title.length > 40 ? movie.title.slice(0, 40) + '...' : movie.title}</p>
                                 </Link>
                             ))
                             ) : (

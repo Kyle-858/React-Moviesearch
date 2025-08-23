@@ -12,7 +12,7 @@ const Nav = () => {
             <li className="nav__list--item">Home</li>
           </Link>
           <Link to="/results">
-            <li className="nav__list--item">Search</li>
+            <li className="nav__list--item">Popular</li>
           </Link>
         </ul>
         <i className="fa-solid fa-bars"></i>

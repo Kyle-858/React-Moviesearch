@@ -1,15 +1,35 @@
-import React from 'react'
+import React, { useState } from 'react'
+import movies_img from '../assets/movies_img.jpg'
+import './Home.css'
+import { useNavigate } from 'react-router-dom'
 
-const Home = ({ movies }) => {
+const Home = ({ movies, setMovies }) => {
 
-  function logMovies() {
-        console.log(movies)
-      }
+  const [query, setQuery ] = useState('')
+  const navigate = useNavigate()
+
+  const handleSearch = (e) => {
+      e.preventDefault()
+      if (query.trim()) {
+          navigate(`/results?query=${encodeURIComponent(query)}`)
+    }}
 
   return (
-    <div>
-      Home
-      <button onClick={() => logMovies()}></button>
+    <div className="home__container">
+      <img className="home__img" src={movies_img} alt="" />
+      <div className="home__content">
+        <h1 className="home__title">Movie<span className="red__text">Searcher</span></h1>
+      <form className="home__search" id="search__form" onSubmit={handleSearch}>
+          <input type="text" 
+              id="movie__input" 
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search for a movie..." 
+              required/>
+          <button className="search__btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+      </form>
+      </div>
     </div>
   )
 }

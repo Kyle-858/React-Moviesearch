@@ -39,7 +39,7 @@ function App() {
       <Nav/>
       <ScrollToTop/>
       <Routes>
-        <Route path="/" element={<Home movies={movies}/>}/>
+        <Route path="/" element={<Home movies={movies} setMovies={setMovies}/>}/>
         <Route path="results" element={<Results movies={movies} setMovies={setMovies}/>}/>
         <Route path="results/:id" element={<MovieInfo movies={movies}/>}/>
       </Routes>
