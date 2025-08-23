@@ -48,22 +48,22 @@ const Results = ({ movies, setMovies }) => {
   };
 
 
-    async function fetchMovies(inputQuery) {
+    const fetchMovies = async () => {
         console.log(inputQuery)
         try {
-            const res = await axios.get(`https://api.themoviedb.org/3/search/movie?query=${inputQuery}`, 
-                {params: {
+            const res = await axios.get('https://api.themoviedb.org/3/movie/popular', {
+                params: {
                     api_key: import.meta.env.VITE_TMBD_API_KEY,
                     language: 'en-US',
-                    page: 1
-                }}
-            )
-            console.log('Results:', res.data.results)
-            setMovies(res.data.results)
+                    page: 1,
+                },
+            });
+            setMovies(res.data.results);
         } catch (error) {
-              console.error('Error searching movies', error)
-          }
-      }
+            console.error('Error fetching popular movies:', error);
+        }
+        };
+
 
   return (
     <div className="results__container">
