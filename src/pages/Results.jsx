@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams, useNavigate } from 'react-router-dom'
 import movies_img from '../assets/movies_img.jpg'
 import './Results.css'
 import axios from 'axios'
@@ -9,7 +9,13 @@ const Results = ({ movies, setMovies }) => {
     
     const [searchParams, setSearchParams] = useSearchParams()
     const query = searchParams.get('query')
-    const handleInputChange = (e) => {setSearchParams({ query: e.target.value })}
+    const navigate = useNavigate()
+    const [inputQuery, setInputQuery] = useState(query || '')
+    const handleSubmit = (e) => {
+      e.preventDefault()
+      if (inputQuery.trim()) {
+          navigate(`/results?query=${encodeURIComponent(inputQuery)}`)
+    }}
 
     useEffect(() => {
         if (query) {
@@ -42,9 +48,10 @@ const Results = ({ movies, setMovies }) => {
   };
 
 
-    async function fetchMovies(query) {
+    async function fetchMovies(inputQuery) {
+        console.log(inputQuery)
         try {
-            const res = await axios.get(`https://api.themoviedb.org/3/search/movie?query=${query}`, 
+            const res = await axios.get(`https://api.themoviedb.org/3/search/movie?query=${inputQuery}`, 
                 {params: {
                     api_key: import.meta.env.VITE_TMBD_API_KEY,
                     language: 'en-US',
@@ -67,16 +74,14 @@ const Results = ({ movies, setMovies }) => {
         </div>
         <section id="search">
             <div className="row">
-                <form id="search__form">
+                <form id="search__form" onSubmit={handleSubmit}>
                     <input type="text" 
                         id="movie__input" 
-                        value={query}
-                        onChange={handleInputChange}
+                        value={inputQuery}
+                        onChange={(e) => setInputQuery(e.target.value)}
                         placeholder="Search for a movie..." 
                         required/>
-                    <button className="search__btn" type="submit" onClick={(e) => {
-                                                        e.preventDefault();
-                                                        fetchMovies(query)}}><i class="fa-solid fa-magnifying-glass"></i></button>
+                    <button className="search__btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
                 </form>
                 <select defaultValue={""} id="filter" onChange={(e) => filterMovies(e)} className="movie__filter">
                     <option value="" disabled>Sort</option>
@@ -100,7 +105,7 @@ const Results = ({ movies, setMovies }) => {
                                     alt={movie.title || "Movie poster"}
                                     />
                                 </div>
-                                <p>{movie.title.length > 40 ? movie.title.slice(0, 40) + '...' : movie.title}</p>
+                                <p className="movie__card--title">{movie.title.length > 40 ? movie.title.slice(0, 40) + '...' : movie.title}</p>
                                 </Link>
                             ))
                             ) : (
