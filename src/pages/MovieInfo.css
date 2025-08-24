@@ -71,9 +71,3 @@
     justify-content: space-around;
 }
 
-.loading__screen {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-}

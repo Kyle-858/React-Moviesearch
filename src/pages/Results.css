@@ -87,6 +87,13 @@
 
 /*MOVIES*/
 
+.loading__results {
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 #movies .container {
     display: flex;
     justify-content: center;

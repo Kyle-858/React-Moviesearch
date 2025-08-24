@@ -14,6 +14,7 @@ import ScrollToTop from './components/ScrollToTop.jsx'
 function App() {
 
   const [movies, setMovies] = useState([])
+  const [loading, setLoading ] = useState(false)
 
   useEffect(() => {
           async function fetchMovies() {
@@ -39,8 +40,8 @@ function App() {
       <Nav/>
       <ScrollToTop/>
       <Routes>
-        <Route path="/" element={<Home movies={movies} setMovies={setMovies}/>}/>
-        <Route path="results" element={<Results movies={movies} setMovies={setMovies}/>}/>
+        <Route path="/" element={<Home movies={movies} setMovies={setMovies} loading={loading} setLoading={setLoading}/>}/>
+        <Route path="results" element={<Results movies={movies} setMovies={setMovies} loading={loading} setLoading={setLoading}/>}/>
         <Route path="results/:id" element={<MovieInfo movies={movies}/>}/>
       </Routes>
       <Footer /> 

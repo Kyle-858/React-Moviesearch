@@ -4,7 +4,7 @@ import movies_img from '../assets/movies_img.jpg'
 import './Results.css'
 import axios from 'axios'
 
-const Results = ({ movies, setMovies }) => {
+const Results = ({ movies, setMovies, loading, setLoading }) => {
 
     
     const [searchParams, setSearchParams] = useSearchParams()
@@ -58,6 +58,7 @@ const Results = ({ movies, setMovies }) => {
       });
       const sorted = res.data.results.sort((a, b) => b.popularity - a.popularity);
       setMovies(sorted);
+      setLoading(false)
     } catch (error) {
       console.error('Error fetching search results:', error);
     }
@@ -110,6 +111,10 @@ const Results = ({ movies, setMovies }) => {
         <section id="movies">
             <div className="container">
                 <div className="row">
+                    {loading === true ? 
+                    <div className="loading__results">
+                        <i class="fa-solid fa-spinner"></i>
+                    </div> :
                     <div className="movies__list">
                         {Array.isArray(movies) ? (
                             movies.map(movie => (
@@ -127,7 +132,7 @@ const Results = ({ movies, setMovies }) => {
                             ) : (
                             <p>Loading movies...</p>
                             )}
-                    </div>
+                    </div>}
                 </div>
             </div>
         </section>

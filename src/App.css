@@ -43,6 +43,13 @@ button {
     color: #d13438;
 }
 
+.loading__screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
 
 
 @media (max-width: 768px) {

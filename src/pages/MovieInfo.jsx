@@ -3,7 +3,7 @@ import './MovieInfo.css'
 import { useParams } from "react-router"
 import { useLocation, useNavigate } from 'react-router-dom'
 import axios from 'axios'
-
+import no_image from '../assets/no_image.png'
 
 const MovieInfo = () => {
 
@@ -39,14 +39,14 @@ const MovieInfo = () => {
         
     } else {return (
     <div className="movieinfo__container">
-        {movie.backdrop_path == 'null' ? '' : 
+        {movie.backdrop_path === 'null' ? '' : 
         <img className="movieinfo__backdrop" src={`https://image.tmdb.org/t/p/w780${movie.backdrop_path}`} alt="" />}
         <button className="back__arrow" onClick={() => navigate(-1)}><i class="fa-solid fa-arrow-left"></i></button>
         <div className="movieinfo__info">
             <h1 className="movieinfo__title">{movie.title}</h1>
             <div className="movieinfo__block">
                 <div className="movieinfo__wrapper">
-                    <img className="movieinfo__img" src={`https://image.tmdb.org/t/p/w200${movie.poster_path}`} alt="" />
+                    {movie.poster_path ? <img className="movieinfo__img" src={`https://image.tmdb.org/t/p/w200${movie.poster_path}`} alt="" /> : <img className="movieinfo__img" src={no_image} alt="" />}
                 </div>
                 <div className="movie__stats">
                     <p>{movie.overview}</p>

@@ -3,12 +3,13 @@ import movies_img from '../assets/movies_img.jpg'
 import './Home.css'
 import { useNavigate } from 'react-router-dom'
 
-const Home = ({ movies, setMovies }) => {
+const Home = ({ movies, setMovies, loading, setLoading }) => {
 
   const [query, setQuery ] = useState('')
   const navigate = useNavigate()
 
   const handleSearch = (e) => {
+    setLoading(true)
       e.preventDefault()
       if (query.trim()) {
           navigate(`/results?query=${encodeURIComponent(query)}`)
