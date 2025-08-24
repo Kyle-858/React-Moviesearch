@@ -215,14 +215,11 @@
         display: none;
     }
     .banner {
-        height: 80px;
-        position: fixed;
-        top: 80px;
-        z-index: 20;
+        display: none;
     }
     #search {
         position: fixed;
-        top: 160px;
+        top: 96px;
         width: 100%;
         z-index: 50;
     }
