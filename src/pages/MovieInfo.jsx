@@ -39,8 +39,8 @@ const MovieInfo = () => {
         
     } else {return (
     <div className="movieinfo__container">
-        {movie.backdrop_path === 'null' ? '' : 
-        <img className="movieinfo__backdrop" src={`https://image.tmdb.org/t/p/w780${movie.backdrop_path}`} alt="" />}
+        {movie.backdrop_path ? 
+        <img className="movieinfo__backdrop" src={`https://image.tmdb.org/t/p/w780${movie.backdrop_path}`} alt="" /> : ''}
         <button className="back__arrow" onClick={() => navigate(-1)}><i class="fa-solid fa-arrow-left"></i></button>
         <div className="movieinfo__info">
             <h1 className="movieinfo__title">{movie.title}</h1>

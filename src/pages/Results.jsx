@@ -3,6 +3,7 @@ import { Link, useSearchParams, useNavigate } from 'react-router-dom'
 import movies_img from '../assets/movies_img.jpg'
 import './Results.css'
 import axios from 'axios'
+import no_image from '../assets/no_image.png'
 
 const Results = ({ movies, setMovies, loading, setLoading }) => {
 
@@ -120,11 +121,12 @@ const Results = ({ movies, setMovies, loading, setLoading }) => {
                             movies.map(movie => (
                                 <Link to={`/results/${movie.id}`} key={movie.id} className="movie__card">
                                 <div className="card__img--wrapper">
+                                    {movie.poster_path ? 
                                     <img
                                     className="movie__card--img"
                                     src={`https://image.tmdb.org/t/p/w200${movie.poster_path}`}
                                     alt={movie.title || "Movie poster"}
-                                    />
+                                    /> : <img className="movie__card--img" src={no_image} alt="" />}
                                 </div>
                                 <p className="movie__card--title">{movie.title.length > 40 ? movie.title.slice(0, 40) + '...' : movie.title}</p>
                                 </Link>
